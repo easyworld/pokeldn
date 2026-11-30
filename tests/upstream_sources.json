@@ -1,5 +1,5 @@
 {
-  "upstream": "36d0868dec6f03693094cf00b0766aad11c65dbb",
+  "upstream": "4d85bed64255ade988e4d814668103d33046c7de",
   "strings": {
     "app.add_yourself_to_the_group_sudo_usermod_ag_user_then_log_b0f6cb": "Add yourself to the {value0} group (sudo usermod -aG {value1} $USER), then log out and back in.",
     "app.android_allow_usb": "Allow USB access",
@@ -865,7 +865,7 @@
     "games.min_left_5a8279": "{value0} min left",
     "games.no_board_found_plug_it_in_or_pick_one_on_the_board_page_39a182": "No board found. Plug it in, or pick one on the Board page.",
     "games.no_board_needed_lan": "No board needed: this computer's network",
-    "games.no_boss_of_this_event_shows_in_a_den_8a4b1e": "No boss of this event shows in a den",
+    "games.no_boss_of_this_event_is_in_a_regular_den": "No boss of this event is in a regular den, and a joining console refuses any other boss",
     "games.no_code_c08cc4": "no code",
     "games.no_description_06a694": "No description.",
     "games.no_option_matches_278e25": "No option matches.",
@@ -1826,7 +1826,6 @@
     "settings.clearing_local_files_a2d4fd": "Clearing local files...",
     "settings.community_language_packs_restart_pokeldn_to_apply_this__f11c09": "Requires restart.",
     "settings.could_not_clear_local_files_7e6283": "Could not clear local files: {value0}",
-    "settings.discord_053bc6": "Discord",
     "settings.documentation_c20592": "Documentation",
     "settings.english_ba118b": "English",
     "settings.female_e8cca8": "Female",
