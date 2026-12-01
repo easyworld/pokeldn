@@ -1,5 +1,5 @@
 {
-  "upstream": "4d85bed64255ade988e4d814668103d33046c7de",
+  "upstream": "8da47b71210d9bd1fe2cc213ff36844b76fbf48c",
   "strings": {
     "app.add_yourself_to_the_group_sudo_usermod_ag_user_then_log_b0f6cb": "Add yourself to the {value0} group (sudo usermod -aG {value1} $USER), then log out and back in.",
     "app.android_allow_usb": "Allow USB access",
