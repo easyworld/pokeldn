@@ -12,26 +12,40 @@ Linux 主机可以作为 root 直接驱动支持 AP 的 Wi-Fi 卡，代替 [ESP3
 |沉默的主机| `accept_decrypted_ccmp` 未设置 |
 | `failed to get tx report from firmware` 在 `dmesg` |主机自行拆解|
 <a id="windows-usb-wi-fi-through-ldnrs"></a>
-## 通过 ldnrs 使用 Windows USB Wi-Fi
+<a id="windows-usb-wi-fi-through-ldnd"></a>
+## 在 Windows 上通过 ldnd 使用 USB 无线网卡
 
-Windows 可通过 [ldnrs 0.0.3](https://github.com/unlimitedcoder2/ldnrs/releases/tag/0.0.3) 使用外置 USB Wi-Fi 适配器。请另行安装 ldnrs，完成适配器向导并保持其守护进程运行。在 pokeldn 的“插件”页面，在“无线通信后端”中选择“USB 无线网卡（Windows，ldnrs）”。Switch 密钥仍使用 pokeldn 设置中的文件。
+pokeldn v0.69.18 起可借助 unlimitedcoder2 的 [ldnd 0.0.5](https://gist.github.com/unlimitedcoder2/af2f09694563c6a6cd3d3e9ec45750bd)，用外置 USB 无线网卡加入和主持会话，也可以主持神秘礼物。ldnd 在 Linux 内核库中运行网卡驱动，并通过命名管道 `\\.\pipe\ldnd` 向 pokeldn 提供套接字。Switch 密钥仍从 pokeldn 的设置读取，旧版保存的 ldnrs 后端选择会迁移为 ldnd。
 
-从 v0.66.12 起，若已选择 ldnrs 但守护进程尚未运行，会话面板会在启动前提示。可以启动 ldnrs 守护进程，或连接 ESP32 开发板并点击“使用开发板”。若会话因无法连接 ldnrs 而结束，错误提示会引导你回到“插件”页的无线通信后端设置。
+打开 **插件 → 无线通信后端**，选择 **USB 无线网卡（Windows）**，按卡片中的步骤设置。
 
-ldnrs 向导会将选定适配器绑定到 WinUSB，并下载所需的 Linux 驱动固件。WinUSB 接管期间，该适配器无法再提供普通 Windows Wi-Fi，请使用其他连接访问互联网。要恢复普通联网，请在设备管理器中恢复原驱动。兼容性取决于 ldnrs 中的驱动及固件；下方的 Linux 网卡测量不能证明 Windows 兼容性。
+1. 下载 ldnd.exe、[Zadig](https://zadig.akeo.ie/) 和 [linux-firmware](https://gitlab.com/kernel-firmware/linux-firmware/-/tags)。点击 **打开 ldnd 文件夹**，把 ldnd.exe 放入 `%APPDATA%\pokeldn\ldnd`，并在其中解压 linux-firmware。程序更新会保留此文件夹。资源也可以存放在其他位置，在卡片上分别选择即可。
+2. 在 Zadig 中选择 **Options → List All Devices**，选中这块网卡，再点 **Replace Driver** 安装 WinUSB，随后重新插入网卡。若要恢复这块网卡的普通 Wi-Fi 功能，请在 Windows 设备管理器中恢复原驱动。
+3. 在卡片上选择网卡。应用会列出使用 WinUSB 的 USB 设备，以及仍使用 Windows 网卡驱动的网卡。也可以手动输入 Zadig 显示的 USB ID，格式为 `VID:PID`。
 
-在 PowerShell 中，先选择后端，再运行对应游戏的常规启动器：
+启用 **会话需要时自动启动 ldnd.exe** 后，开始会话时若管道尚未打开，pokeldn 会运行
+`ldnd.exe --usb VID:PID --firmware DIR`，最多等待 30 秒让 ldnd 打开网卡。也可在插件页点击
+**启动 ldnd.exe** 手动启动。点击 **显示输出** 可查看 ldnd 的消息，输出也会写入
+`logs\ldnd.log` 并追加到运行中的会话日志。由 pokeldn 启动的 ldnd.exe 会在各次会话之间保持运行，
+关闭 pokeldn 时一起退出。已从外部启动的 ldnd 可以直接使用。
+
+也可以在 PowerShell 中先启动 ldnd，再选择后端并运行游戏的启动器：
 
 ```powershell
-$env:POKELDN_RADIO = 'ldnrs:'
+ldnd.exe --usb 0BDA:B812 --firmware linux-firmware-20260810
+$env:POKELDN_RADIO = 'ldnd:'
 python bin/swsh_gift_host.py --keys C:\Switch\prod.keys --species 25 --level 25
 ```
 
-空参数选择本地管道 `\\.\pipe\ldnd`，冒号后也可指定其他本地管道。守护进程通过该本地管道接收选定的密钥，负责无线设备、LDN 关联与加密；pokeldn 通过既有的用户态 IPv4 协议栈传输以太网帧。扫描、加入、主持及广播更新使用[守护进程协议 7](https://github.com/unlimitedcoder2/ldnrs/blob/0.0.3/docs/daemon-protocol.md)。守护进程缺失、适配器未就绪或协议版本不符时会报错。
+空参数使用默认管道 `\\.\pipe\ldnd`，冒号后可指定 ldnd 的其他 `--socket` 管道名。
+`POKELDN_LDND_WAIT` 控制启动器等待管道出现的秒数。
 
-守护进程允许关联过程耗时 70 秒，启动器至少允许 90 秒。上游的 [RTL8822BU 测量](https://github.com/unlimitedcoder2/ldnrs/blob/0.0.3/clients/python/ldnd/compat.py)显示，两次驱动重新配置各需约 14.5 秒。游戏握手在关联完成后开始。一个守护进程同时只能处理一场会话；会话结束时，pokeldn 关闭自身原始通道及网络，外部守护进程继续运行。数据包捕获仍保留游戏 UDP 流量，但 ESP32 计数器及随包库的 Wi-Fi 管理钩子不适用于此后端。
+ldnd 同时处理一个连接。后续会话会重用或替换所需接口，并清理前一场会话留下的其他接口。加入时，
+pokeldn 的用户态 IPv4 协议栈桥接到站点接口的包套接字，通过 nl80211 关闭该站点的 802.11 节能。
+主持时沿用 Linux 网卡的 AP、监听接口和 `ldn-tap`，同一驱动可参考下文的[主持模式](#host-modes)。
+USB 驱动初始配置可能需要约 30 秒，启动器为关联预留至少 90 秒。
 
-离线检查会将扫描、加入与主持请求对照 ldnrs 0.0.3 Python 客户端生成的向量，并与脚本化守护进程通过原始以太网通道交换 UDP。目前尚未使用 Windows 适配器及零售版游戏机实测此后端。
+上游使用模拟 ldnd 的离线测试核对通信协议，尚未用 Windows 网卡和零售版游戏机实测该后端。
 
 <a id="tested-cards"></a>
 ## 测试卡

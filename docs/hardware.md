@@ -10,6 +10,6 @@ title: 硬件与设置
 
 - [ESP32 无线收发设备](hardware_esp32.md)：开发板、固件、串口协议和测量。
 - [Switch 密钥](hardware_switch_keys.md)：安全安装 `prod.keys`。
-- [适配器](hardware_adapters.md)：Linux Wi-Fi 网卡、配置和故障模式。
+- [适配器](hardware_adapters.md)：Windows USB 无线网卡的 ldnd 设置，以及 Linux Wi-Fi 网卡配置与故障排查。
 - [手柄开发板](hardware_pad.md)：通过蓝牙 LE 控制的 ESP32-S3 有线手柄，或通过 USB 串口控制、与 Switch 配对为 Pro 手柄的经典 ESP32。
 - [Raspberry Pi 主机](hardware_raspberry_pi.md)：Linux 部署和受监督的神秘礼物运行程序。
