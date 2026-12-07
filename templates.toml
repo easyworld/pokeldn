@@ -103,6 +103,7 @@
 "Names: {value0}" = "名称错误：{value0}"
 "News “{title}”" = "新闻“{title}”"
 "No Gen 3 event is named {value0}." = "没有名为 {value0} 的第三世代活动。"
+"No legal {value0} in this game has this form." = "在此游戏中找不到该形态的合法{value0}。"
 "No raid searched gives {value0}; change the reward or where the raid is." = "搜索范围内没有团体战掉落{value0}，请更换奖励或调整团体战地点。"
 "None, {value0} consoles fill the slots" = "无 NPC 搭档，{value0} 台游戏机占满空位"
 "Not a Pokemon this game can take: {value0}" = "此游戏无法接收该宝可梦：{value0}"
