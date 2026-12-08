@@ -1,5 +1,5 @@
 {
-  "upstream": "f7220d9f1c14f4093ffb78cc32cd6139ac6f01d5",
+  "upstream": "ae822b515db0d07d048695d25024c1b091efd53c",
   "strings": {
     "app.add_yourself_to_the_group_sudo_usermod_ag_user_then_log_b0f6cb": "Add yourself to the {value0} group (sudo usermod -aG {value1} $USER), then log out and back in.",
     "app.android_allow_usb": "Allow USB access",
@@ -795,6 +795,7 @@
     "event_gifts.italian_fe1d9c": "Italian",
     "event_gifts.japanese_be4ee9": "Japanese",
     "event_gifts.korean_04656c": "Korean",
+    "event_gifts.latin_american_spanish": "Latin American Spanish",
     "event_gifts.legal_4787ea": "Legal",
     "event_gifts.lv_05ae97": "Lv {value0}",
     "event_gifts.making_a_fresh_copy_ab1ca3": "Making a fresh copy...",
@@ -1930,6 +1931,7 @@
     "settings.language_italian": "Italian",
     "settings.language_japanese": "Japanese",
     "settings.language_korean": "Korean",
+    "settings.language_latin_american_spanish": "Latin American Spanish",
     "settings.language_simplified_chinese": "Simplified Chinese",
     "settings.language_spanish": "Spanish",
     "settings.language_traditional_chinese": "Traditional Chinese",
