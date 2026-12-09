@@ -1,5 +1,5 @@
 {
-  "upstream": "ae822b515db0d07d048695d25024c1b091efd53c",
+  "upstream": "46fb5e4be5f7f925fcbd0448690b23bc1daa627a",
   "strings": {
     "app.add_yourself_to_the_group_sudo_usermod_ag_user_then_log_b0f6cb": "Add yourself to the {value0} group (sudo usermod -aG {value1} $USER), then log out and back in.",
     "app.android_allow_usb": "Allow USB access",
@@ -198,6 +198,8 @@
     "board.wireless_da1d2f": "Wireless",
     "board.wireless_e32r40t": "Wireless, 4-inch screen",
     "board.wireless_e32r40t_summary": "The radio for the E32R40T board, its 4-inch screen showing each trade and Mystery Gift.",
+    "board.wireless_ideaspark19": "Wireless, 1.9-inch screen",
+    "board.wireless_ideaspark19_summary": "The radio for the ideaspark ESP32 board, its 1.9-inch screen showing each trade and Mystery Gift.",
     "board.wireless_szpi": "Wireless, 2-inch screen and speaker",
     "board.wireless_szpi_summary": "The radio for the LCKFB szpi ESP32-S3 board, its 2-inch screen showing each trade and Mystery Gift, with sounds.",
     "boards._54ef3b": "{value0} {value1}",
