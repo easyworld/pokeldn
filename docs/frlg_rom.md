@@ -134,12 +134,6 @@ field_control_avatar.c:458]，它代替对象自己的脚本运行脚本并忽�
 - `setrecordmixinggift`和`enableresetrtc`各拨打一个电话，`SetIncompatible`，并停止链条[mystery_event_script.c:227, :291]。作曲家拒绝了它们。
 - `addrareword`和`setenigmaberry`在游戏中不可见；从保存中读回它们：`additionalPhrases`（SaveBlock1 + 0x2F10，又一个轻松聊天词）和`enigmaBerry`（+0x30EC）。它设置的 `VAR_ENIGMA_BERRY_AVAILABLE` 在 FRLG 中的其他地方无法读取。
 <a id="how-it-is-wired"></a>
-## 接线方式
-
-- `pokeldn/frlg/rom/mystery_event.py`：操作码、汇编器、反汇编器（`describe`）和`run()`，离线客户端使用的模拟器。
-- `pokeldn/frlg/gift/mg_script.py`：`CLIENT_SCRIPT_SAVE_CARD_AND_MEVENT`（没有持有卡：卡、交付脚本、事件）、`CLIENT_SCRIPT_RUN_MEVENT`（已持有卡：仅事件、没有扔任何东西）、`CLIENT_SCRIPT_MEVENT_DONE`（共享成功尾部）。
-- `pokeldn/frlg/gift/mg_server.py`：`SCRIPT_SEND_MYSTERY_EVENT` 与 `SVR_LOAD_MEVENT` 和 `SVR_READ_MEVENT_STATUS`；状态出现在 `server.mevent_status` 和主机日志中。
-- `pokeldn/frlg/gift/gift_composer.py`：`WonderGift.mevent` 验证组装的字节。
 <a id="native-arm-code"></a>
 # 原生 ARM 代码
 

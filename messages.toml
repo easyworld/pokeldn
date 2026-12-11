@@ -2523,6 +2523,8 @@
 "jsonl of every datagram seen while seated, hex, with its verdict" = "将已连接时看到的每个数据报以十六进制及判定结果保存到 JSONL。"
 "keep scanning this long for a console before giving up" = "持续扫描游戏机的最长秒数，超时后放弃。"
 "keep the network up and go silent after the leave instead of ending the run; separates what a console reads in the leave from what it reads in the network going down. Also keeps the run (and BOOT marks) after a console leaves following a trade" = "发送离开后保持网络开启但静默，不结束运行，用于区分离开消息与网络关闭的影响。"
+"kept its original PID and encryption constant because it has a HOME tracker" = "此宝可梦带有 HOME 追踪码，已保留其原始 PID 和加密常量。"
+"kept its original PID and encryption constant to preserve encounter legality" = "已保留原始 PID 和加密常量，以维持该遭遇的合法性。"
 "kitakami" = "北上乡"
 "lair" = "极巨大冒险"
 "lan" = "局域网"
