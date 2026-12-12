@@ -230,6 +230,15 @@ def test_custom_firered_giver_and_location_summaries_translate_nested_module_val
         assert not any("the delivery man" in line or "talks to mom" in line or "pallet town" in line for line in lines), lines
 
 
+def test_restarted_offer_screen_is_searchable_in_hardware_guide(installed):
+    from gui.views import docs
+    page = docs.Page("hardware.md", "Hardware and setup", 1)
+    assert docs.page_title(page) == "硬件与设置"
+    body, _ = docs.document_body(page.file)
+    assert "停止会话后再启动" in body and "HELLO" in body
+    assert docs.search(docs.index([page], "指南"), "待交换的宝可梦")
+
+
 def test_localized_document_titles_anchors_search_and_missing_page_fallback(installed):
     from gui.views import docs
     from gui.views.widgets import heading_sections
