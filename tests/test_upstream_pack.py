@@ -259,6 +259,7 @@ def test_localized_document_titles_anchors_search_and_missing_page_fallback(inst
 
 
 @pytest.mark.parametrize(("name", "query", "anchor"), [
+    ("ai_assistants.md", "内置提示词", "resources-and-prompts"),
     ("ai_assistants.md", "逐次确认", "safety"),
     ("frlg_rom.md", "异色超梦", "shiny-shiny-press-ivs-noencounter"),
     ("pia.md", "局域网模式", "lan-mode"),
@@ -501,7 +502,15 @@ def test_assistant_status_counts_and_permission_labels(installed):
     for count in (1, 17):
         assistant.calls = count
         assert SettingsView._assistant_line(view) == f"已连接 · 启动以来收到 {count} 次请求"
+    assistant.client_name = "Demo"
+    assistant.last_tool = "get_trainers"
+    assert SettingsView._assistant_line(view) == "Demo · 已连接 · 启动以来收到 17 次请求 · get_trainers"
     assert i18n.t("assistant.wants_to", "{who} wants to", who="Demo") == "Demo 请求执行以下操作"
     assert i18n.t("assistant.deny", "Deny") == "拒绝"
     assert i18n.t("assistant.allow", "Allow") == "允许"
     assert i18n.t("assistant.allow_all", "Allow until pokeldn closes") == "允许至 pokeldn 关闭"
+
+
+def test_trainer_gender_labels_use_human_terms(installed):
+    assert i18n.t("settings.male_03f8c1", "Male") == "男"
+    assert i18n.t("settings.female_e8cca8", "Female") == "女"
