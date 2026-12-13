@@ -259,6 +259,7 @@ def test_localized_document_titles_anchors_search_and_missing_page_fallback(inst
 
 
 @pytest.mark.parametrize(("name", "query", "anchor"), [
+    ("ai_assistants.md", "逐次确认", "safety"),
     ("frlg_rom.md", "异色超梦", "shiny-shiny-press-ivs-noencounter"),
     ("pia.md", "局域网模式", "lan-mode"),
     ("sv_raid.md", "速度相同", "speed-ties"),
@@ -488,3 +489,19 @@ def test_ribbon_summary_uses_localized_names_in_the_selected_order(installed):
     _, lines = gift_description("swsh", state, lambda kind, number: names[number] if kind == "ribbons" else "皮卡丘")
     assert f"所带奖章：{names[36]}, {names[25]}。" in lines
     assert gift_builder.ribbon_list(state) == tuple(chosen)
+
+
+def test_assistant_status_counts_and_permission_labels(installed):
+    from types import SimpleNamespace
+    from gui.views.settings import SettingsView
+
+    assistant = SimpleNamespace(calls=0)
+    view = SimpleNamespace(app=SimpleNamespace(assistant=assistant))
+    assert "已就绪" in SettingsView._assistant_line(view)
+    for count in (1, 17):
+        assistant.calls = count
+        assert SettingsView._assistant_line(view) == f"已连接 · 启动以来收到 {count} 次请求"
+    assert i18n.t("assistant.wants_to", "{who} wants to", who="Demo") == "Demo 请求执行以下操作"
+    assert i18n.t("assistant.deny", "Deny") == "拒绝"
+    assert i18n.t("assistant.allow", "Allow") == "允许"
+    assert i18n.t("assistant.allow_all", "Allow until pokeldn closes") == "允许至 pokeldn 关闭"
