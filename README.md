@@ -1,13 +1,13 @@
 # pokeldn 简体中文语言插件
 
 独立数据插件，适用于上游保留的 **插件 API 1.9** 语言包格式。
-版本 3.15.0 对应上游 `v0.70.1`（`27fd8b71`，主程序插件 API 1.13）。
+版本 3.15.1 对应上游 `v0.70.3`（`40063d1e`，主程序插件 API 1.13）。
 本包只需要既有的 1.9 语言包能力，不需要 Babel 或额外的 Python 运行代码。
 
 ## 安装
 
-从 [Release](https://github.com/easyworld/pokeldn/releases/tag/plugin-zh-hans-v3.15.0)
-下载 `community-zh-hans-3.15.0.pokeplugin`，在程序的 Plugins 页面安装。
+从 [Release](https://github.com/easyworld/pokeldn/releases/tag/plugin-zh-hans-v3.15.1)
+下载 `community-zh-hans-3.15.1.pokeplugin`，在程序的 Plugins 页面安装。
 然后在 Settings → App language 选择“简体中文”，**重启 pokeldn 后生效**。
 
 插件 ID 为 `community-zh-hans`，可覆盖安装此前使用同一 ID 的版本。
@@ -15,7 +15,7 @@
 
 ## 资源
 
-- `strings.toml`：全部 2,039 个当前界面文案键。
+- `strings.toml`：全部 2,045 个当前界面文案键。
 - `help.toml`：全部 2,989 条按工具和参数区分的高级说明，包含绿宝石存档恢复、ROM 传输和极巨大冒险大厅场景说明。
 - `messages.toml`：3,273 条模块文案，包括礼物预设、增强功能和剑盾活动。
 - `templates.toml`：332 条动态消息模板，保留命名参数。
@@ -23,10 +23,10 @@
 - `docs/`：41 篇中文文档，包含新版绿宝石交换、神秘礼物及操作指南，以及与上游 0.61.0 同步的
   《火红／叶绿》游戏机代码（`frlg_rom.md`）、Pia 层（`pia.md`）和太晶团体战（`sv_raid.md`）三篇研究文档。
 
-本版适配 pokeldn v0.70.1，更新初训家归属、备用训练家和按游戏设置资料的下拉菜单，补充 AI 助手的令牌管理、授权重置、资源和提示词说明。助手确认框中的具体操作描述由主程序直接提供，仍为英文。宝可梦文件导入时的姓名修正提示由主程序直接显示，目前仍为英文。
+本版适配 pokeldn v0.70.3，更新交换、模拟神秘礼物和银行的队列提示，补充剑／盾会话开始时的屏幕显示说明。助手确认框中的具体操作描述由主程序直接提供，仍为英文。宝可梦文件导入时的姓名修正提示由主程序直接显示，目前仍为英文。
 
 本包直接匹配当前上游。开发板诊断日志按上游设计保留英文，测试网络名称 `POKELDN-TEST`、
-串口名、发射功率数值和协议参数保持原值。未翻译研究页面按整篇回退英文；开发板屏幕保持固件原样。
+串口名、发射功率数值和协议参数保持原值。未翻译研究页面按整篇回退英文；开发板屏幕保持固件原样。已入队的模拟礼物标题及剑／盾官方卡片的部分摘要由主程序直接显示，保留原文。
 
 宝可梦、招式、特性、性格、属性、精灵球等游戏名称由上游 PKHeX 显示语言服务提供。
 本包不携带实体名称数据库，也不修改实体 ID、游戏记录、文件路径、昵称或连接码。
@@ -42,7 +42,7 @@
 
 ```bash
 python scripts/check_language_pack.py /path/to/zh-hans-plugin
-python scripts/pack_plugin.py /path/to/zh-hans-plugin -o community-zh-hans-3.15.0.pokeplugin
+python scripts/pack_plugin.py /path/to/zh-hans-plugin -o community-zh-hans-3.15.1.pokeplugin
 ```
 
 缺失文案、未知文案、参数差异、缺失高级说明和未知高级说明均应为 0。

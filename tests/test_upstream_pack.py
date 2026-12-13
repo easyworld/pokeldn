@@ -514,3 +514,17 @@ def test_assistant_status_counts_and_permission_labels(installed):
 def test_trainer_gender_labels_use_human_terms(installed):
     assert i18n.t("settings.male_03f8c1", "Male") == "男"
     assert i18n.t("settings.female_e8cca8", "Female") == "女"
+
+
+def test_unlimited_trade_and_gift_queue_counts(installed):
+    from pokeldn.app.catalog import QUEUE
+    assert QUEUE is None
+    for key, params, expected in [
+        ("bank.tool_queue_n", {"tool": "交换", "count": 8}, "交换：将 8 只加入队列"),
+        ("pokemon.queued_in_order", {"value0": 7}, "已有 7 只宝可梦排队，将按以下顺序交换"),
+        ("event_gifts.one_gift_queued", {}, "已将 1 份礼物加入队列"),
+        ("event_gifts.n_gifts_queued_traded_in_this_order", {"value0": 9}, "已将 9 份礼物加入队列，将按以下顺序交换"),
+    ]:
+        assert i18n.t(key, ENGLISH[key], **params) == expected
+    for name in ("guide.md", "gift_simulated.md"):
+        assert "最多六只" not in (PACK / "docs" / name).read_text(encoding="utf-8")

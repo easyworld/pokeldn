@@ -33,7 +33,7 @@ title: AI 助手
 | `list_mystery_gifts`、`queue_mystery_gift` | 按标题、种类、形态、卡片编号、初训家或训练家 ID 在 PKHeX 活动数据库中搜索礼物，将新生成的一份加入队列 |
 | `pokemon_options`、`build_pokemon`、`import_showdown`、`inspect_pokemon` | 查看合法选项，指定性格、特性、球种、携带道具、招式、个体值、努力值、太晶属性、头目、超极巨化、形态和遭遇等条件生成宝可梦，导入 Showdown 文本或队伍，检查文件合法性 |
 | `list_bank`、`bank_destinations`、`import_to_bank`、`remove_from_bank` | 管理宝可梦银行，查看可传送的目标游戏 |
-| `queue_bank_pokemon`、`queue_pokemon_file`、`clear_offers` | 添加或清空交换队列，其他游戏格式的文件会自动转换 |
+| `queue_bank_pokemon`、`queue_pokemon_file`、`clear_offers` | 添加或清空交换队列。每次会话的交换数量不限，其他游戏格式的文件会自动转换 |
 | `start_session`、`stop_session`、`session_status` | 启动或停止会话，查看进度和日志 |
 | `list_received` | 查看从游戏机收到的宝可梦 |
 | `get_settings`、`update_settings` | 查看或更改训练家、交换及日志设置。密钥路径、插件和无线通信仍由你管理 |
