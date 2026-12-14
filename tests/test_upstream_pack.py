@@ -528,3 +528,40 @@ def test_unlimited_trade_and_gift_queue_counts(installed):
         assert i18n.t(key, ENGLISH[key], **params) == expected
     for name in ("guide.md", "gift_simulated.md"):
         assert "最多六只" not in (PACK / "docs" / name).read_text(encoding="utf-8")
+
+
+def test_reward_finder_keeps_stars_and_count_in_chinese(installed):
+    key = "reward_boss.found"
+    for count, rank in [(0, "★"), (1, "★★"), (32, "★★★★★")]:
+        result = i18n.t(key, ENGLISH[key], value0=count, value1=rank)
+        assert result == f"{rank} 共找到 {count} 只首领。选择一只，即可主持含此奖励的团体战。"
+    label = i18n.t("games.find_by_reward", ENGLISH["games.find_by_reward"])
+    assert label == "按奖励查找"
+    assert label in (PACK / "docs" / "guide.md").read_text(encoding="utf-8")
+
+
+def test_reward_finder_filters_chinese_names_and_returns_item(installed, monkeypatch):
+    from types import SimpleNamespace
+
+    import flet as ft
+    from gui.views import reward_boss
+
+    monkeypatch.setattr(reward_boss, "NamePicker", lambda *a, **kw: SimpleNamespace(control=ft.Container()))
+    monkeypatch.setattr(reward_boss, "threading", SimpleNamespace(
+        Thread=lambda **kw: SimpleNamespace(start=lambda: None)))
+    picked = []
+    app = SimpleNamespace(page=SimpleNamespace(pop_dialog=lambda: None))
+    finder = reward_boss.RewardBossFinder(app, lambda *args: picked.append(args))
+    finder.names = {6: "喷火龙"}
+    finder._item("795")
+    finder._filter(SimpleNamespace(control=SimpleNamespace(value="喷火龙")))
+    assert finder.status.value.startswith("★★★★★ 共找到 2 只首领")
+    assert len(finder.list.controls) == 2
+    assert finder.list.controls[0].tooltip == "掉落奖励的数量可由主机自由设置。"
+    finder.list.controls[0].on_click(None)
+    assert picked == [(6, 0, False, 4, None, "", 795)]
+    finder._item("1129")
+    assert finder.list.controls[0].tooltip == "额外奖励的数量由巢穴决定，无法更改。"
+    finder._item("1606")
+    assert not finder.list.controls
+    assert finder.status.value == "可主持的团体战中没有能提供此道具的首领。"
