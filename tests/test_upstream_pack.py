@@ -565,3 +565,31 @@ def test_reward_finder_filters_chinese_names_and_returns_item(installed, monkeyp
     finder._item("1606")
     assert not finder.list.controls
     assert finder.status.value == "可主持的团体战中没有能提供此道具的首领。"
+
+
+def test_board_firmware_names_and_plugin_label(installed):
+    for key in ("board.wireless_sticks3", "board.wireless_sticks3_summary"):
+        text = i18n.t(key, ENGLISH[key])
+        assert "1.14 英寸" in text
+    assert "M5Stack StickS3" in text
+    key = "plugins.board_firmware"
+    assert i18n.t(key, ENGLISH[key], value0="Colour") == "开发板固件：Colour"
+
+
+def test_swsh_gift_dates_distinguish_simulation_from_wireless():
+    simulated = (PACK / "docs/gift_simulated.md").read_text(encoding="utf-8")
+    wireless = (PACK / "docs/swsh_gift.md").read_text(encoding="utf-8")
+    assert "2021 年 10 月 22 日" in simulated and "异色苍响" in simulated
+    assert "swsh_gift.md#the-cards-date" in simulated
+    assert 'id="the-cards-date"' in wireless and "游戏机的系统时钟" in wireless
+
+
+def test_swsh_opening_day_in_gift_details(installed):
+    from gui.views.event_gifts import origin
+
+    trainer = {"ot": "POKELDN", "tid": 12345, "sid": 54321, "language": 2, "gender": 0}
+    cards = {e["key"]: e for e in pokemon.SERVICE.gift_events("swsh", trainer)}
+    for key in ("1639-888-0", "1640-889-0"):
+        assert "2021年10月22日" in origin(cards[key])
+    assert "2020年09月29日" in origin(cards["1627-25-1"])
+    assert not cards["2001-151-0"]["date"]
