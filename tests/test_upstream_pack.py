@@ -593,3 +593,38 @@ def test_swsh_opening_day_in_gift_details(installed):
         assert "2021年10月22日" in origin(cards[key])
     assert "2020年09月29日" in origin(cards["1627-25-1"])
     assert not cards["2001-151-0"]["date"]
+
+
+@pytest.mark.parametrize("game, count, undated, earliest, latest", [
+    ("lgpe", 15, {"2001-151-0"}, "2018-11-16", "2025-02-27"),
+    ("bdsp", 9, set(), "2021-11-01", "2025-01-27"),
+])
+def test_gift_date_ranges_and_chinese_labels(installed, game, count, undated, earliest, latest):
+    from datetime import date
+    from gui.views.event_gifts import origin
+
+    cards = pokemon.SERVICE.gift_events(game, settings.Settings().trainer(game))
+    assert len(cards) == count
+    assert {e["key"] for e in cards if not e["date"]} == undated
+    days = [e["date"] for e in cards if e["date"]]
+    assert (min(days), max(days)) == (earliest, latest)
+    guide = (PACK / "docs/gift_simulated.md").read_text(encoding="utf-8")
+    for iso in (earliest, latest):
+        day = date.fromisoformat(iso)
+        assert f"{day.year} 年 {day.month} 月 {day.day} 日" in guide
+        card = next(e for e in cards if e["date"] == iso)
+        assert day.strftime("%Y年%m月%d日") in origin(card)
+
+
+def test_gift_language_restriction_keeps_card_and_translates_both_languages(installed):
+    from gui.localization import translate
+
+    for card in (1501, 1502):
+        text = f"card {card} gave it in Simplified Chinese alone, never to a save in English"
+        assert translate(text) == f"卡片 {card} 仅限简体中文，不支持英语存档"
+
+
+def test_queued_clefairy_item(installed):
+    from gui.localization import summary_text
+
+    assert summary_text("holding Moon Stone") == "携带月之石"

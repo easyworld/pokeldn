@@ -276,6 +276,7 @@
 "buffer_expect is a u32, {value0} or None, got {value1}" = "buffer_expect 必须为 u32、{value0} 或 None，实际为 {value1}"
 "card flagId {value0} out of range [1000, {value1})" = "卡片 flagId {value0} 超出 [1000, {value1}) 范围"
 "card is {value0} B; must be 164 or {value1}" = "卡片为 {value0} 字节，必须为 164 或 {value1} 字节"
+"card {card} gave it in {message0} alone, never to a save in {message1}" = "卡片 {card} 仅限{message0}，不支持{message1}存档"
 "create-mon answers with exactly {value0} bytes, got {value1}" = "create-mon 必须返回 {value0} 字节，实际为 {value1} 字节"
 "declared size {value0} exceeds MG_LINK_BUFFER_SIZE" = "声明的大小 {value0} 超出 MG_LINK_BUFFER_SIZE"
 "delivery RAM script is {value0} bytes; the console only saves the first {value1}" = "分发 RAM 脚本为 {value0} 字节，游戏机仅保存前 {value1} 字节"
