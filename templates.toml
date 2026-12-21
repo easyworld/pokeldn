@@ -16,7 +16,7 @@
 "Added {value0}." = "已添加 {value0}."
 "Adds {quantity} Battle Points" = "增加 {quantity} 对战点数"
 "Adds {quantity} to the player's money, up to {maximum}" = "为玩家增加 {quantity} 金钱，上限为 {maximum}"
-"After sending the saved boosts, send \"{mom}\" once. After each restart, talk to Mom at home in Pallet Town to turn them back on. Send Mom's gift again if you receive another Wonder Card." = "发送已保存的增强功能后，再发送一次“{mom}”。每次重新启动游戏后，与真新镇家中的妈妈交谈即可重新启用。若接收了另一张神奇卡片，需要再次发送妈妈的礼物。"
+"After sending the saved boosts, send \"{term_mom}\" once. After each restart, talk to Mom at home in Pallet Town to turn them back on. Send Mom's gift again if you receive another Wonder Card." = "发送已保存的增强功能后，再发送一次“{term_mom}”。每次重新启动游戏后，与真新镇家中的妈妈交谈即可重新启用。若接收了另一张神奇卡片，需要再次发送妈妈的礼物。"
 "Also delete what it saved ({value0}); otherwise installing it again finds it." = "同时删除已保存的数据（{value0}）；若保留，重新安装后仍可使用。"
 "An update of {value0} is available." = "发现 {value0} 的更新。"
 "Asks for {value0}. Open until {value1}; {value2} offer{value3} answered." = "希望获得 {value0}。开放至 {value1}；已回应 {value2} 个请求{value3}。"

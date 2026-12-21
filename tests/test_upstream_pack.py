@@ -628,3 +628,17 @@ def test_queued_clefairy_item(installed):
     from gui.localization import summary_text
 
     assert summary_text("holding Moon Stone") == "携带月之石"
+
+
+@pytest.mark.parametrize("tool", ["frlg-gift", "rse-gift"])
+def test_bad_apple_advanced_help(installed, tool):
+    assert "bad-apple" in i18n.help_text(tool, "--gift", "")
+    text = i18n.help_text(tool, "--bad-apple", "")
+    assert all(word in text for word in ("Bad Apple!!", "56 KiB", "妈妈", "神秘礼物", ".bin"))
+
+def test_saved_boost_instructions_match_preset_label(installed):
+    from gui.localization import translate
+    from pokeldn.frlg.gift.builder import MOM_STEPS
+
+    for prefix in ("", "These boosts are saved in your game. ", "Keep a copy of these boosts in your save. "):
+        assert "由妈妈恢复增强功能" in translate(prefix + MOM_STEPS)
