@@ -642,3 +642,17 @@ def test_saved_boost_instructions_match_preset_label(installed):
 
     for prefix in ("", "These boosts are saved in your game. ", "Keep a copy of these boosts in your save. "):
         assert "由妈妈恢复增强功能" in translate(prefix + MOM_STEPS)
+
+
+def test_doom_preview_and_help(installed):
+    from gui.localization import translate
+    from pokeldn.app.gift_builder import module
+
+    preset = next(item for item in module("frlg").PRESETS if item.key == "doom-e1m1")
+    assert "毁灭战士" in translate(preset.label)
+    assert "676 KiB" in translate(preset.summary)
+    assert all(word in translate(preset.when) for word in ("续传", "保存", "SELECT", "START"))
+    for tool in ("frlg-gift", "rse-gift"):
+        assert "毁灭战士" in i18n.help_text(tool, "--doom", "")
+        assert "关都" in i18n.help_text(tool, "--kanto3d", "")
+        assert "自制游戏" in i18n.help_text(tool, "--rom-homebrew", "")
