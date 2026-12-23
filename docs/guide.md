@@ -42,6 +42,10 @@ Windows 启动时若出现“错误的映像”（Bad Image），并指出某个
 固件写入后，应用会等待开发板重启并重新查找设备，端口名称可能会变化。开发板有更新时，页面会同时显示可用版本和已安装版本。
 从应用 v0.69.16 起，无线固件的 Pia 解码器更新为 zstd 1.6.0。已安装无线固件 1.12.0 的开发板可以继续使用现有固件。
 
+从 v0.75.0 起，M5Stack Atom Echo 请在“开发板”页选择“无线（M5Stack Atom Echo）”（`pokeldn-radio-atomecho.bin`，无线固件 1.15.0）。请勿使用通用的 `pokeldn-radio.bin`，它会在 GPIO22 上探测 OLED 并驱动扬声器。专用版让功放保持静音。若切换波特率失败，可在设置中选择 115200。
+
+Switch 游戏的训练家姓名留空时使用 `POKELDN`。姓名上限为 12 个 UTF-16 码元。
+
 从 v0.69.24 起，带 1.9 英寸屏幕的 ideaspark ESP32 有专用的 1.13.0 无线固件。刷写时，在“开发板”页选择“无线（1.9 英寸屏幕）”。发布附件中的镜像为 `pokeldn-radio-ideaspark19.bin`。该型号的屏幕可显示交换和神秘礼物的进度。
 
 Windows 从 v0.69.18 起可在“插件 → 无线通信后端”选择“USB 无线网卡（Windows）”，通过 ldnd 0.0.5 加入或主持会话。设置和驱动说明见[适配器](hardware_adapters.md#windows-usb-wi-fi-through-ldnd)。

@@ -1,5 +1,5 @@
 {
-  "upstream": "f33da613290cc0b14b93580dfb3c8a46469125b6",
+  "upstream": "b0961b2a85055e03c11aabd6e956b1850534fa4b",
   "strings": {
     "app.add_yourself_to_the_group_sudo_usermod_ag_user_then_log_b0f6cb": "Add yourself to the {value0} group (sudo usermod -aG {value1} $USER), then log out and back in.",
     "app.android_allow_usb": "Allow USB access",
@@ -202,6 +202,8 @@
     "board.the_radio_for_the_iphone_app": "the radio for the iPhone app",
     "board.the_radio_for_trades_a18fb5": "the radio for trades",
     "board.unsupported_radio_chip": "{value0} is not supported. Supported chips are {value1}.",
+    "board.wireless_atomecho": "Wireless, M5Stack Atom Echo",
+    "board.wireless_atomecho_summary": "The radio for the M5Stack Atom Echo, keeping its speaker amplifier muted without probing I2C on GPIO22.",
     "board.wireless_da1d2f": "Wireless",
     "board.wireless_e32r40t": "Wireless, 4-inch screen",
     "board.wireless_e32r40t_summary": "The radio for the E32R40T board, its 4-inch screen showing each trade and Mystery Gift.",
@@ -2201,7 +2203,7 @@
     "frlg-gift:--save-backup": "copy the console's whole 128 KB save into FILE (.sav); the console's save is not changed [docs/frlg_gift.md, Save backup and restore]",
     "frlg-gift:--save-restore": "write the .sav FILE onto the console: beside its newest save, every sector read back, then the game loads it and saves; anything short of that keeps the old save. With --version emerald, for a console running a streamed Emerald: a FireRed or LeafGreen .sav goes beside Emerald's own [docs/rse_switch_build.md, Returning to FireRed]",
     "frlg-gift:--save-restore-emerald": "write the Emerald .sav FILE beside the console's newest save and stop there, for an Emerald ROM transfer after it; the running game keeps its own save [docs/rse_switch_build.md, Delivery without Atmosphere]",
-    "frlg-gift:--bad-apple": "write a Bad Apple!! payload (bundled 56 KiB compact by default, or a .bin from tools/frlg/bad_apple.py) into 0x08F40000 and bind Mom's RAM script in one Mystery Gift session",
+    "frlg-gift:--bad-apple": "write a Bad Apple!! payload (bundled 248 KiB hq by default, compact for 56 KiB, or a .bada from tools/frlg/bad_apple.py) into 0x08F40000 and bind Mom's RAM script in one Mystery Gift session",
     "frlg-gift:--kanto3d": "write Kanto 3D (bundled 75 KiB by default: tilted field, first person, flyover; or a .pk3d from tools/frlg/kanto3d.py) into 0x08F40000, install its resident hook, and bind Mom",
     "frlg-gift:--roamers": "write the roaming Pokemon into 0x08F80000, install their resident hook, and bind Mom: the wild Pokemon of a map walk about in it, and touching one is the encounter [docs/frlg_gift.md, Roaming Pokemon]",
     "frlg-gift:--minecraft": "write Minecraft into 0x08F90000, install its resident hook, and bind Mom: R on the map brings out a hotbar, and what is in front of the player is mined and built [docs/frlg_gift.md, Minecraft]",
@@ -2473,7 +2475,7 @@
     "rse-gift:--save-backup": "copy the console's whole 128 KB save into FILE (.sav); the console's save is not changed [docs/frlg_gift.md, Save backup and restore]",
     "rse-gift:--save-restore": "write the .sav FILE onto the console: beside its newest save, every sector read back, then the game loads it and saves; anything short of that keeps the old save. With --version emerald, for a console running a streamed Emerald: a FireRed or LeafGreen .sav goes beside Emerald's own [docs/rse_switch_build.md, Returning to FireRed]",
     "rse-gift:--save-restore-emerald": "write the Emerald .sav FILE beside the console's newest save and stop there, for an Emerald ROM transfer after it; the running game keeps its own save [docs/rse_switch_build.md, Delivery without Atmosphere]",
-    "rse-gift:--bad-apple": "write a Bad Apple!! payload (bundled 56 KiB compact by default, or a .bin from tools/frlg/bad_apple.py) into 0x08F40000 and bind Mom's RAM script in one Mystery Gift session",
+    "rse-gift:--bad-apple": "write a Bad Apple!! payload (bundled 248 KiB hq by default, compact for 56 KiB, or a .bada from tools/frlg/bad_apple.py) into 0x08F40000 and bind Mom's RAM script in one Mystery Gift session",
     "rse-gift:--kanto3d": "write Kanto 3D (bundled 75 KiB by default: tilted field, first person, flyover; or a .pk3d from tools/frlg/kanto3d.py) into 0x08F40000, install its resident hook, and bind Mom",
     "rse-gift:--roamers": "write the roaming Pokemon into 0x08F80000, install their resident hook, and bind Mom: the wild Pokemon of a map walk about in it, and touching one is the encounter [docs/frlg_gift.md, Roaming Pokemon]",
     "rse-gift:--minecraft": "write Minecraft into 0x08F90000, install its resident hook, and bind Mom: R on the map brings out a hotbar, and what is in front of the player is mined and built [docs/frlg_gift.md, Minecraft]",

@@ -201,6 +201,8 @@
 "board.the_radio_for_trades_a18fb5" = "交换所需的无线设备"
 "board.unsupported_radio_chip" = "不支持 {value0}。支持的芯片有：{value1}。"
 "board.wireless_da1d2f" = "无线"
+"board.wireless_atomecho" = "无线（M5Stack Atom Echo）"
+"board.wireless_atomecho_summary" = "M5Stack Atom Echo 专用无线固件。保持扬声器功放静音，不在 GPIO22 上探测 I2C 设备。"
 "board.wireless_e32r40t" = "无线（4 英寸屏幕）"
 "board.wireless_e32r40t_summary" = "适用于 E32R40T 开发板的无线固件。4 英寸屏幕可显示每次交换和神秘礼物。"
 "board.wireless_ideaspark19" = "无线（1.9 英寸屏幕）"

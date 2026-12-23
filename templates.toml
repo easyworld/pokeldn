@@ -115,6 +115,7 @@
 "Only {value0} exists on this phone, not {value1}." = "此手机仅存在 {value0}，不存在 {value1}。"
 "Original trainer {ot}" = "初训家：{ot}"
 "PKHeX accepts it caught at {count} location(s):" = "PKHeX 判定在以下 {count} 个地点捕获合法："
+"PKHeX could not check it ({message0})" = "PKHeX 无法完成检查（{message0}）"
 "PKHeX could not read the party: {value0}" = "PKHeX 无法读取队伍：{value0}"
 "PKHeX could not read this save: {value0}" = "PKHeX 无法读取此存档：{value0}"
 "PKHeX finds {value0} in this save's party not legal. Fix it in the editor, or turn on Restore anyway." = "PKHeX 判定存档同行队伍中的 {value0} 不合法。请在编辑器中修复，或开启“仍然恢复”。"

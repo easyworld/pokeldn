@@ -634,7 +634,7 @@ def test_queued_clefairy_item(installed):
 def test_bad_apple_advanced_help(installed, tool):
     assert "bad-apple" in i18n.help_text(tool, "--gift", "")
     text = i18n.help_text(tool, "--bad-apple", "")
-    assert all(word in text for word in ("Bad Apple!!", "56 KiB", "妈妈", "神秘礼物", ".bin"))
+    assert all(word in text for word in ("Bad Apple!!", "248 KiB", "hq", "compact", "56 KiB", "妈妈", "神秘礼物", ".bada"))
 
 def test_saved_boost_instructions_match_preset_label(installed):
     from gui.localization import translate
@@ -684,3 +684,16 @@ def test_empty_macro_message(installed):
     from pokeldn.pad.macro import MacroError
 
     assert error_message(MacroError("the macro has no steps")) == "此宏尚未添加步骤。"
+
+
+def test_hq_gift_atom_echo_and_check_timeout(installed):
+    from gui.localization import translate
+    from pokeldn.app.gift_builder import module
+
+    preset = next(item for item in module("frlg").PRESETS if item.key == "bad-apple")
+    assert preset.args == ("--bad-apple", "hq")
+    for text in (preset.summary, preset.when):
+        assert all(word in translate(text) for word in ("高清版", "20 分钟", "SELECT"))
+    assert "248 KiB" in translate(preset.when)
+    assert "静音" in i18n.t("board.wireless_atomecho_summary", "")
+    assert "检查此宝可梦超时" in i18n.message("PKHeX could not check it (PKHeX took too long to check this Pokemon.)")
