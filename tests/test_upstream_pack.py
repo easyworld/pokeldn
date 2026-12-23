@@ -656,3 +656,31 @@ def test_doom_preview_and_help(installed):
         assert "毁灭战士" in i18n.help_text(tool, "--doom", "")
         assert "关都" in i18n.help_text(tool, "--kanto3d", "")
         assert "自制游戏" in i18n.help_text(tool, "--rom-homebrew", "")
+
+
+def test_kanto_views_and_doom_console(installed):
+    from gui.localization import translate
+    from pokeldn.app.gift_builder import module
+
+    presets = {p.key: p for p in module("frlg").PRESETS}
+    kanto = presets["kanto3d"]
+    assert "关都 3D" in translate(kanto.label)
+    for key in ("R+B", "R+SELECT", "R+START", "第一人称"):
+        assert key in translate(kanto.summary) and key in translate(kanto.when)
+    assert "12 分钟" in translate(kanto.when)
+    doom = presets["doom-e1m1"]
+    assert "40 分钟" in translate(doom.when)
+    for text in (doom.summary, doom.when):
+        assert "房间里的游戏机" in translate(text) and "妈妈" not in translate(text)
+    for tool in ("frlg-gift", "rse-gift"):
+        for flag in ("--trigger", "--linux", "--minecraft", "--roamers"):
+            assert HAN.search(i18n.help_text(tool, flag, ""))
+        assert "75 KiB" in i18n.help_text(tool, "--kanto3d", "")
+        assert "绿宝石" in i18n.help_text(tool, "--save-restore", "")
+
+
+def test_empty_macro_message(installed):
+    from gui.localization import error_message
+    from pokeldn.pad.macro import MacroError
+
+    assert error_message(MacroError("the macro has no steps")) == "此宏尚未添加步骤。"

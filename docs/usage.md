@@ -75,6 +75,8 @@ python -m pokeldn --radio esp32:auto swsh-host --offer-file offer.pk8
 ./.venv/bin/python -u bin/frlg_mg_host.py --live --save-restore backup.sav
 ```
 
+运行传入的绿宝石时，备份和恢复均使用 `--version emerald`。可备份绿宝石存档，或恢复《火红／叶绿》的存档。
+
 **游戏机存档。** 神秘礼物会话在游戏机上执行原生 ARM 代码。`save-dump` 读取当前存档（秘密 ID、每只同行宝可梦的 PID、个体值和性格），不写入数据。`flash-patch` 修改单个字段：读取扇区、仅修改指定字节、重算校验和、写回并增加计数器，使游戏加载它。此操作会修改真实存档，应先阅读[从 RAM 快照组成扇区](frlg_rom.md#composing-a-sector-from-a-ram-snapshot)。载荷见[游戏机上的代码](frlg_rom.md)。
 
 ```bash
