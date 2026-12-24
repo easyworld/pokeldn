@@ -644,6 +644,19 @@ def test_saved_boost_instructions_match_preset_label(installed):
         assert "由妈妈恢复增强功能" in translate(prefix + MOM_STEPS)
 
 
+def test_linux_preset_and_transfer_steps(installed):
+    from gui.localization import translate
+    from pokeldn.app.gift_builder import module
+
+    preset = next(p for p in module("frlg").PRESETS if p.key == "linux")
+    assert translate(preset.label) == "Linux 系统"
+    assert all(word in translate(preset.summary) for word in ("Linux 7.4", "BusyBox", "屏幕键盘", "存档"))
+    steps = translate(preset.when)
+    assert all(word in steps for word in ("45 分钟", "续传", "真新镇", "房间里的电脑", "20 秒",
+                                          "START", "SELECT", "Shift", "空格", "文件"))
+    assert "45 分钟" in i18n.help_text("frlg-gift", "--linux", "")
+
+
 def test_doom_preview_and_help(installed):
     from gui.localization import translate
     from pokeldn.app.gift_builder import module
