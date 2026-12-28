@@ -263,6 +263,7 @@ def test_localized_document_titles_anchors_search_and_missing_page_fallback(inst
     ("ai_assistants.md", "逐次确认", "safety"),
     ("frlg_rom.md", "异色超梦", "shiny-shiny-press-ivs-noencounter"),
     ("pia.md", "局域网模式", "lan-mode"),
+    ("frlg_archipelago.md", "模拟服务器", "components"),
     ("sv_raid.md", "速度相同", "speed-ties"),
 ])
 def test_research_document_search_uses_localized_text_and_upstream_anchors(installed, name, query, anchor):
@@ -691,7 +692,12 @@ def test_bundled_mod_text(installed):
             assert HAN.search(translate(label)), label
     mods = {key: mod.manifest for key, mod in bundled().items()}
     assert len(mods) == 12
+    from pokeldn.frlg.mods.library import find
+    mods["archipelago"] = find(str(APP / "pokeldn/frlg/data/mods/archipelago.pokemod")).manifest
+    assert len(mods["archipelago"].options) == 13
+    assert "archipelago" in i18n.help_text("frlg-mods", "--mod", "")
     for name, key, label, hint in (
+        ("archipelago", "rand_starters", "随机化初始宝可梦", "大木博士"),
         ("quality-of-life", "chain", "异色连锁", "按 R"),
         ("roaming-pokemon", "chain", "异色连锁", "按 L"),
         ("kanto-3d", "no_wild", "关闭野生遭遇", "探索"),

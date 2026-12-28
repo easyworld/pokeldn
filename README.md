@@ -1,13 +1,13 @@
 # pokeldn 简体中文语言插件
 
 独立数据插件，适用于上游保留的 **插件 API 1.9** 语言包格式。
-版本 3.22.0 对应上游 `v0.82.0`（`29cc0f18`，主程序插件 API 1.15）。
+版本 3.23.0 对应上游 `v0.83.0`（`980c2a3b`，主程序插件 API 1.15）。
 本包只需要既有的 1.9 语言包能力，不需要 Babel 或额外的 Python 运行代码。
 
 ## 安装
 
-从 [Release](https://github.com/easyworld/pokeldn/releases/tag/plugin-zh-hans-v3.22.0)
-下载 `community-zh-hans-3.22.0.pokeplugin`，在程序的 Plugins 页面安装。
+从 [Release](https://github.com/easyworld/pokeldn/releases/tag/plugin-zh-hans-v3.23.0)
+下载 `community-zh-hans-3.23.0.pokeplugin`，在程序的 Plugins 页面安装。
 然后在 Settings → App language 选择“简体中文”，**重启 pokeldn 后生效**。
 
 插件 ID 为 `community-zh-hans`，可覆盖安装此前使用同一 ID 的版本。
@@ -17,13 +17,13 @@
 
 - `strings.toml`：全部 2,132 个当前界面文案键。
 - `help.toml`：全部 3,303 条按工具和参数区分的高级说明，包含红宝石、蓝宝石和绿宝石存档恢复、ROM 传输和极巨大冒险大厅场景说明。
-- `messages.toml`：3,466 条模块文案，包括礼物预设、增强功能和剑盾活动。
+- `messages.toml`：3,493 条模块文案，包括礼物预设、增强功能和剑盾活动。
 - `templates.toml`：334 条动态消息模板，保留命名参数。
 - `terms.toml`：272 条界面术语和选项词语。
-- `docs/`：42 篇中文文档，包含新版绿宝石交换、神秘礼物及操作指南，以及与上游 0.61.0 同步的
+- `docs/`：43 篇中文文档，包含新版绿宝石交换、神秘礼物及操作指南，以及与上游 0.61.0 同步的
   《火红／叶绿》游戏机代码（`frlg_rom.md`）、Pia 层（`pia.md`）和太晶团体战（`sv_raid.md`）三篇研究文档。
 
-本版适配 pokeldn v0.82.0，新增异色连锁、关闭野生遭遇及模组兼容性说明，介绍桌面版列表滚动到边界后的操作，补充 Survivors 模组的玩法、操作和奖励设置说明，新增模组直接写入存档及作者变更警告，补充 Windows USB 无线网卡选择器的窄窗口说明，新增会话面板的开发板固件更新提示，更新《火红／叶绿》模组、存档、手柄自动化和主持方设置，补充《朱／紫》太晶团体战全程主持、声援和太晶珠说明。独立的 sv-raid-battle 1.0.1 插件直接提供英文工具名、简介及两条操作提示，语言包已收录译文，实际显示取决于插件是否调用翻译接口。GTS 详情中的等待原因由主程序直接显示，可能保留英文。研究文档未逐段同步底层实现细节。助手确认框中的具体操作描述由主程序直接提供，仍为英文。宝可梦文件导入时的姓名修正提示由主程序直接显示，目前仍为英文。
+本版适配 pokeldn v0.83.0，新增 Archipelago 多世界模组的简介、操作和 13 项设置，补充地区形态与特殊形态的预览规则。主程序在注册插件工具时会查询工具名、简介和操作步骤的译文，涵盖 sv-raid-battle 1.0.1。Archipelago 的独立网页、命令行及游戏机内文字不使用桌面语言包。GTS 详情中的等待原因由主程序直接显示，可能保留英文。研究文档未逐段同步底层实现细节。助手确认框中的具体操作描述由主程序直接提供，仍为英文。宝可梦文件导入时的姓名修正提示由主程序直接显示，目前仍为英文。
 
 本包直接匹配当前上游。开发板诊断日志按上游设计保留英文，测试网络名称 `POKELDN-TEST`、
 串口名、发射功率数值和协议参数保持原值。未翻译研究页面按整篇回退英文；开发板屏幕保持固件原样。已入队的模拟礼物标题及剑／盾官方卡片的部分摘要由主程序直接显示，保留原文。
@@ -42,7 +42,7 @@
 
 ```bash
 python scripts/check_language_pack.py /path/to/zh-hans-plugin
-python scripts/pack_plugin.py /path/to/zh-hans-plugin -o community-zh-hans-3.22.0.pokeplugin
+python scripts/pack_plugin.py /path/to/zh-hans-plugin -o community-zh-hans-3.23.0.pokeplugin
 ```
 
 缺失文案、未知文案、参数差异、缺失高级说明和未知高级说明均应为 0。
