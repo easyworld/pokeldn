@@ -351,7 +351,7 @@ print(json.dumps({"labels":labels,"identities":identities}, ensure_ascii=False))
         outputs.append(json.loads(result.stdout))
     assert outputs[0]["identities"] == outputs[1]["identities"]
     assert not any(HAN.search(value) for value in outputs[0]["labels"])
-    assert {"交换", "极巨大冒险", "极巨团体战", "太晶团体战", "连接方式", "pokeldn", "主持", "加入"} <= set(outputs[1]["labels"])
+    assert {"交换", "极巨大冒险", "极巨团体战", "太晶团体战", "连接方式", "pokeldn", "主持方", "游戏机"} <= set(outputs[1]["labels"])
 
 
 @pytest.mark.parametrize("line, action, retry", [
@@ -644,48 +644,81 @@ def test_saved_boost_instructions_match_preset_label(installed):
         assert "由妈妈恢复增强功能" in translate(prefix + MOM_STEPS)
 
 
-def test_linux_preset_and_transfer_steps(installed):
-    from gui.localization import translate
-    from pokeldn.app.gift_builder import module
+def test_served_raid_resources(installed):
+    assert i18n.message("Tera Raid (served battle)") == "太晶团体战（全程主持）"
+    assert "保持 pokeldn 运行" in i18n.message(
+        "Fight on as usual. Keep pokeldn running until the raid is over: the battle runs here.")
+    assert "一台游戏机" in i18n.help_text("sv-raid-host", "--raid-serve", "")
+    guide = (PACK / "docs/sv_raid.md").read_text(encoding="utf-8")
+    assert all(term in guide for term in ("choose(slot)", "声援", "太晶珠", "Tera Raid (served battle)"))
 
-    preset = next(p for p in module("frlg").PRESETS if p.key == "linux")
-    assert translate(preset.label) == "Linux 系统"
-    assert all(word in translate(preset.summary) for word in ("Linux 7.4", "BusyBox", "屏幕键盘", "存档"))
-    steps = translate(preset.when)
-    assert all(word in steps for word in ("45 分钟", "续传", "真新镇", "房间里的电脑", "20 秒",
-                                          "START", "SELECT", "Shift", "空格", "文件"))
+
+def test_compact_bank_navigation(installed):
+    assert i18n.t("bank.pane_boxes", "") == "盒子列表"
+    assert i18n.t("bank.pane_box", "") == "盒内内容"
+
+
+def test_windows_adapter_picker(installed):
+    assert i18n.t("ldnd.adapter_hint", "") == "选择已连接的网卡"
+    assert i18n.t("ldnd.look_again", "") == "重新检测"
+    assert i18n.t("ldnd.usb_id_label", "") == "USB ID"
+    assert "从列表中选择网卡" in i18n.t("ldnd.problem_no_usb", "")
+    message = i18n.t("ldnd.no_adapters", "")
+    assert all(term in message for term in ("未检测到", "WinUSB", "重新检测", "手动输入 USB ID"))
+
+
+def test_board_update_in_session(installed):
+    from types import SimpleNamespace
+    from gui.views.games import SessionPanel
+    from pokeldn.app.catalog import GAMES
+
+    tool = next(t for game in GAMES for t in game.tools if t.key == "sv-host")
+    status = SimpleNamespace(ready=True, update="1.16.0", title="就绪")
+    app = SimpleNamespace(settings=settings.Settings(), board_status=lambda: status)
+    panel = SimpleNamespace(app=app, tool=tool, games=SimpleNamespace(values={}))
+    assert ("update", "开发板固件有可用更新", "可以安装 1.16.0。", "board") in SessionPanel.checklist(panel)
+    status.update = ""
+    assert ("ok", "就绪", "", "board") in SessionPanel.checklist(panel)
+
+
+def test_bundled_mod_text(installed):
+    from gui.localization import translate
+    from pokeldn.frlg.mods.library import bundled
+
+    from pokeldn.app.gift_builder import modes
+    for tool in ("frlg-gift", "frlg-mods", "frlg-save"):
+        for _, label, _ in modes("frlg", tool):
+            assert HAN.search(translate(label)), label
+    mods = {key: mod.manifest for key, mod in bundled().items()}
+    assert len(mods) == 12
+    for name, key, label, hint in (
+        ("quality-of-life", "chain", "异色连锁", "按 R"),
+        ("roaming-pokemon", "chain", "异色连锁", "按 L"),
+        ("kanto-3d", "no_wild", "关闭野生遭遇", "探索"),
+        ("minecraft", "no_wild", "关闭野生遭遇", "建造"),
+    ):
+        option = next(o for o in mods[name].options if o.key == key)
+        assert option.default == 0 and translate(option.label) == label
+        assert hint in translate(option.help)
+    assert translate(mods["survivors"].controls[1].press) == "A 或 B"
+    assert "survivors" in i18n.help_text("frlg-mods", "--mod", "")
+    for key, minutes in {"linux": 45, "doom": 40, "kanto-3d": 12, "bad-apple": 20}.items():
+        assert mods[key].minutes == minutes
+    for mod in mods.values():
+        texts = [mod.summary, mod.description]
+        texts.extend(control.does for control in mod.controls)
+        for option in mod.options:
+            texts.extend([option.label, option.group, option.help])
+        for text in filter(None, texts):
+            assert HAN.search(translate(text)), text
+
+
+def test_mod_transfer_help(installed):
     assert "45 分钟" in i18n.help_text("frlg-gift", "--linux", "")
-
-
-def test_doom_preview_and_help(installed):
-    from gui.localization import translate
-    from pokeldn.app.gift_builder import module
-
-    preset = next(item for item in module("frlg").PRESETS if item.key == "doom-e1m1")
-    assert "毁灭战士" in translate(preset.label)
-    assert "676 KiB" in translate(preset.summary)
-    assert all(word in translate(preset.when) for word in ("续传", "保存", "SELECT", "START"))
     for tool in ("frlg-gift", "rse-gift"):
         assert "毁灭战士" in i18n.help_text(tool, "--doom", "")
         assert "关都" in i18n.help_text(tool, "--kanto3d", "")
         assert "自制游戏" in i18n.help_text(tool, "--rom-homebrew", "")
-
-
-def test_kanto_views_and_doom_console(installed):
-    from gui.localization import translate
-    from pokeldn.app.gift_builder import module
-
-    presets = {p.key: p for p in module("frlg").PRESETS}
-    kanto = presets["kanto3d"]
-    assert "关都 3D" in translate(kanto.label)
-    for key in ("R+B", "R+SELECT", "R+START", "第一人称"):
-        assert key in translate(kanto.summary) and key in translate(kanto.when)
-    assert "12 分钟" in translate(kanto.when)
-    doom = presets["doom-e1m1"]
-    assert "40 分钟" in translate(doom.when)
-    for text in (doom.summary, doom.when):
-        assert "房间里的游戏机" in translate(text) and "妈妈" not in translate(text)
-    for tool in ("frlg-gift", "rse-gift"):
         for flag in ("--trigger", "--linux", "--minecraft", "--roamers"):
             assert HAN.search(i18n.help_text(tool, flag, ""))
         assert "75 KiB" in i18n.help_text(tool, "--kanto3d", "")
@@ -699,14 +732,22 @@ def test_empty_macro_message(installed):
     assert error_message(MacroError("the macro has no steps")) == "此宏尚未添加步骤。"
 
 
-def test_hq_gift_atom_echo_and_check_timeout(installed):
-    from gui.localization import translate
-    from pokeldn.app.gift_builder import module
-
-    preset = next(item for item in module("frlg").PRESETS if item.key == "bad-apple")
-    assert preset.args == ("--bad-apple", "hq")
-    for text in (preset.summary, preset.when):
-        assert all(word in translate(text) for word in ("高清版", "20 分钟", "SELECT"))
-    assert "248 KiB" in translate(preset.when)
+def test_atom_echo_and_check_timeout(installed):
     assert "静音" in i18n.t("board.wireless_atomecho_summary", "")
     assert "检查此宝可梦超时" in i18n.message("PKHeX could not check it (PKHeX took too long to check this Pokemon.)")
+
+
+def test_mod_save_warning_and_author_change(installed):
+    assert i18n.t("mods.reaches_save", ENGLISH["mods.reaches_save"]) == "此模组的代码似乎会直接写入存档内存，可能导致存档损坏。"
+    unnamed = i18n.t("mods.unnamed", ENGLISH["mods.unnamed"])
+    assert unnamed == "未署名的作者"
+    for author in (unnamed, "小明"):
+        assert i18n.t("mods.other_author", ENGLISH["mods.other_author"], value0=author) == f"当前版本的作者是{author}。"
+
+
+def test_served_battle_inherited_help_uses_message_fallback(installed):
+    sources = help_keys()
+    for option in ("--hold-after-trade", "--keys", "--phy", "--capture", "--ip-host",
+                   "--record-set", "--trade-back", "--save-shown"):
+        source = sources[f"sv-raid-host:{option}"]
+        assert i18n.help_text("sv-raid-battle", option, source) == i18n.help_text("sv-raid-host", option, source)
