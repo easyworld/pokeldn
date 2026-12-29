@@ -41,6 +41,19 @@ def installed(tmp_path, monkeypatch):
     plugins._reset()
 
 
+def test_serial_speed_options_and_recovery(installed):
+    from pokeldn.app.failure import Watch
+
+    assert i18n.t("settings.115200_no_speed_switch", "") == "115200（不切换速率）"
+    hint = i18n.t("settings.serial_speed_help", "")
+    assert all(word in hint for word in ("自动", "921600", "macOS", "CH340", "115200"))
+    watch = Watch(linking=True)
+    watch.line("RadioError: board did not answer after switching from 115200 to 921600 baud")
+    assert watch.cause.action == "settings"
+    assert "“设置”→“高级设置”→“串口波特率”" in watch.cause.text
+    assert "“自动”或 115200" in watch.cause.text and "重新连接" in watch.cause.text
+
+
 def test_current_upstream_catalog_has_no_missing_or_stale_resources():
     assert plugins.compatibility((1, 9))[0] == "ok"
     assert check(PACK) == {"missing strings": [], "unknown strings": [], "placeholders differ": [],
