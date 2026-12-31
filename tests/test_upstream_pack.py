@@ -54,6 +54,19 @@ def test_serial_speed_options_and_recovery(installed):
     assert "“自动”或 115200" in watch.cause.text and "重新连接" in watch.cause.text
 
 
+def test_incomplete_install_recovery(installed):
+    from pokeldn.app.failure import Watch
+
+    for line in ("missing dep for host mode", "missing dep for live mode",
+                 "No module named 'zstandard'", "No module named 'trio'",
+                 "DLL load failed while importing", "Cannot load native module 'Crypto.Util'"):
+        watch = Watch(linking=True)
+        watch.line(line)
+        verdict = watch.verdict(1, stopped=False)
+        assert verdict and not verdict.retry
+        assert all(word in verdict.text for word in ("缺失", "被拦截", "重新下载", "完整解压", "杀毒软件"))
+
+
 def test_current_upstream_catalog_has_no_missing_or_stale_resources():
     assert plugins.compatibility((1, 9))[0] == "ok"
     assert check(PACK) == {"missing strings": [], "unknown strings": [], "placeholders differ": [],
@@ -253,6 +266,9 @@ def test_restarted_offer_screen_is_searchable_in_hardware_guide(installed):
 
 
 def test_localized_document_titles_anchors_search_and_missing_page_fallback(installed):
+    assert i18n.message("Code organization") == "代码结构"
+    assert i18n.message("Code signing policy") == "代码签名政策"
+    assert i18n.message("Desktop builds") == "桌面版构建"
     from gui.views import docs
     from gui.views.widgets import heading_sections
     for path in (PACK / "docs").glob("*.md"):
