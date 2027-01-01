@@ -54,6 +54,22 @@ def test_serial_speed_options_and_recovery(installed):
     assert "“自动”或 115200" in watch.cause.text and "重新连接" in watch.cause.text
 
 
+def test_queues_offer_and_saved_gift(installed):
+    from pokeldn.app.failure import Watch
+
+    assert i18n.t("pokemon.clear_all", "") == "全部清空"
+    assert "所有交换" in i18n.t("pokemon.clear_trades", "")
+    assert "所有礼物" in i18n.t("event_gifts.clear_gifts", "")
+    assert i18n.t("gts.take_it_back", "") == "撤回报价"
+    assert "返回银行" in i18n.t("gts.taken_back", "")
+    watch = Watch(linking=False)
+    watch.line("saved on the board: test")
+    assert watch.saved and "USB 充电器" in i18n.t("games.gift_saved_hint", "")
+    for key in ENGLISH:
+        if key.startswith("catalog.start_saves_the_gift_on_the_board"):
+            assert "不会删除" in i18n.t(key, "")
+
+
 def test_incomplete_install_recovery(installed):
     from pokeldn.app.failure import Watch
 
@@ -173,6 +189,8 @@ def test_real_pkhex_names_follow_display_language_without_changing_ids(installed
         assert table[identity] == expected, (kind, table.get(identity))
     assert {entry["id"]: entry["name"] for entry in pokemon.SERVICE.names("sv", "moves")}[94] == "Psychic"
     literal = "'旅人 {species} C:/Save/00012345'"
+    assert summary_text("Maushold-Four") == "一家鼠（四只家庭）"
+    assert summary_text("Maushold-Three") == "一家鼠（三只家庭）"
     shown = summary_text("Pikachu · Lv. 5 · shiny · " + literal)
     assert "皮卡丘" in shown and "异色" in shown and literal in shown
     head, rest = summary_lines("Pikachu · Lv. 5 · shiny · alpha · " + literal)
@@ -266,6 +284,9 @@ def test_restarted_offer_screen_is_searchable_in_hardware_guide(installed):
 
 
 def test_localized_document_titles_anchors_search_and_missing_page_fallback(installed):
+    assert i18n.message("ESP32 radio") == "ESP32 无线收发设备"
+    assert i18n.message("Max Raid Battles") == "极巨团体战"
+    assert i18n.message("Union Circle") == "集友圈"
     assert i18n.message("Code organization") == "代码结构"
     assert i18n.message("Code signing policy") == "代码签名政策"
     assert i18n.message("Desktop builds") == "桌面版构建"
